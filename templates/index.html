@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Prediction System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #222;
+      margin-top: 40px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    form {
+      background-color: white;
+      display: inline-block;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+
+    input[type="number"], input[type="text"] {
+      width: 200px;
+      padding: 10px;
+      margin: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #d62828;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>💓 Heart Disease Prediction System</h1>
+  <p>Enter patient details below to predict the likelihood of heart disease.</p>
+
+  <form action="/predict" method="post">
+    <input type="number" name="age" placeholder="Age" required>
+    <input type="number" name="sex" placeholder="Sex (1=Male, 0=Female)" required><br>
+    <input type="number" name="cp" placeholder="Chest Pain Type (0–3)" required>
+    <input type="number" name="trestbps" placeholder="Resting BP" required><br>
+    <input type="number" name="chol" placeholder="Cholesterol" required>
+    <input type="number" name="fbs" placeholder="Fasting Blood Sugar > 120 (1/0)" required><br>
+    <input type="number" name="restecg" placeholder="Rest ECG (0–2)" required>
+    <input type="number" name="thalach" placeholder="Max Heart Rate" required><br>
+    <input type="number" name="exang" placeholder="Exercise Angina (1/0)" required>
+    <input type="text" name="oldpeak" placeholder="ST Depression" required><br>
+    <input type="number" name="slope" placeholder="Slope (0–2)" required>
+    <input type="number" name="ca" placeholder="Major Vessels (0–3)" required><br>
+    <input type="number" name="thal" placeholder="Thal (0–2)" required><br>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if prediction_text %}
+  <div class="result">{{ prediction_text }}</div>
+  {% endif %}
+
+  <footer>
+    <p>Made with ❤️ using Flask & Machine Learning</p>
+  </footer>
+</body>
+</html>
